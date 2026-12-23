@@ -1,70 +1,53 @@
-# Getting Started with Create React App
+# TrackBite
+Count how many calories you consumed.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Tech Stack
 
-## Available Scripts
+### Frontend
 
-In the project directory, you can run:
+- React , HTML , CSS
 
-### `npm start`
+## Backend
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Python / Flask
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Database
 
-### `npm test`
+- SQLite
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## AI Integration
 
-### `npm run build`
+- Google Gemini AI
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## External API
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- 	USDA FoodData Central API
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+## API Overview
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The backend exposes a REST API built with Flask, including endpoints for:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+User signup
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+User login
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Meal storage
 
-## Learn More
+Meal retrieval
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# Images 
+<img width="1440" height="900" alt="Untitled 1" src="https://github.com/user-attachments/assets/9f727a9d-aa69-47d9-99cc-1619bfc04e12" />
+<img width="1440" height="900" alt="Untitled 2" src="https://github.com/user-attachments/assets/1630d246-83ea-48ae-aede-dfdecf246447" />
+<img width="1440" height="900" alt="Untitled 3" src="https://github.com/user-attachments/assets/e8deea77-c30d-47fa-9b23-f87018bd6fb5" />
+<img width="1440" height="900" alt="Untitled 4" src="https://github.com/user-attachments/assets/a502433d-3ff7-4cf2-9e56-a4fc329c0444" />
+<img width="1440" height="900" alt="Untitled 5" src="https://github.com/user-attachments/assets/fc286972-4485-453b-8925-44c3602e4170" />
+<img width="1440" height="900" alt="Untitled 6" src="https://github.com/user-attachments/assets/dc306a86-8480-497d-a816-d34ad1d75ba9" />
+<img width="1440" height="900" alt="Untitled 7" src="https://github.com/user-attachments/assets/77dd0f85-d09a-44db-a0a7-603fbd3e5763" />
+<img width="1440" height="900" alt="Untitled 8" src="https://github.com/user-attachments/assets/8f2be077-0526-47cf-84d3-73180a08303f" />
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
