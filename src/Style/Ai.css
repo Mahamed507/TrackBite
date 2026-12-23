@@ -1,0 +1,202 @@
+/* Ai.css: "Aurora" theme, matches the other pages. Same class names as before. */
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.ai {
+    max-width: 640px;
+    width: calc(100% - 2.5rem);
+    margin: 2rem auto;
+    padding: 0;
+    background: transparent;
+}
+
+/* glass card */
+.ai-card {
+    position: relative;
+    padding: 1.75rem;
+    background:
+            radial-gradient(circle at 100% 0%, rgba(124, 92, 255, 0.2), transparent 60%),
+            rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border-radius: 20px;
+    box-shadow:
+            0 30px 80px -20px rgba(0, 0, 0, 0.7),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: ai-rise 0.8s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* spinning gradient border */
+.ai-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+            from var(--angle),
+            #7c5cff,
+            #22d3ee,
+            #FF5E5B,
+            transparent 60%,
+            #7c5cff
+    );
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+    animation: ai-spin 6s linear infinite;
+    pointer-events: none;
+}
+
+/* title with a pulsing "live" dot */
+.ai-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #f4f4f8;
+}
+
+.ai-title::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
+    animation: ai-pulse 2s ease-out infinite;
+}
+
+.ai-row {
+    display: flex;
+    gap: 10px;
+}
+
+/* question box */
+.user-question {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #f4f4f8;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.user-question::placeholder { color: #9a9ab0; }
+
+.user-question:hover { border-color: rgba(255, 255, 255, 0.25); }
+
+.user-question:focus {
+    border-color: #7c5cff;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.2), 0 0 24px rgba(124, 92, 255, 0.3);
+}
+
+/* ask button */
+.ai-btn {
+    position: relative;
+    overflow: hidden;
+    align-self: stretch;
+    padding: 0 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(120deg, #FF5E5B, #7c5cff);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px -10px rgba(255, 94, 91, 0.7);
+    transition: transform 0.25s cubic-bezier(.2, .8, .2, 1), box-shadow 0.25s;
+}
+
+.ai-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.ai-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -10px rgba(124, 92, 255, 0.8);
+}
+
+.ai-btn:hover::after { left: 140%; }
+
+.ai-btn:active { transform: translateY(0) scale(0.97); }
+
+/* AI answer bubble */
+.ai-answer {
+    position: relative;
+    margin-top: 18px;
+    padding: 16px 18px 16px 20px;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #e6e6ee;
+    white-space: pre-wrap; /* keeps Gemini's line breaks */
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    animation: ai-rise 0.5s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* gradient accent stripe on the left */
+.ai-answer::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #FF5E5B, #7c5cff, #22d3ee);
+}
+
+@keyframes ai-rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes ai-spin {
+    to { --angle: 360deg; }
+}
+
+@keyframes ai-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6); }
+    70%  { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+}
+
+@media (max-width: 480px) {
+    .ai-row { flex-direction: column; }
+    .ai-btn { padding: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai *, .ai *::before, .ai *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
